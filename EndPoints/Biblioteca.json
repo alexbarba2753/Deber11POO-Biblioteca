@@ -1,0 +1,250 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Módulo predeterminado",
+    "description": "",
+    "version": "1.0.0"
+  },
+  "tags": [
+    {
+      "name": "Biblioteca"
+    }
+  ],
+  "paths": {
+    "/api/libros": {
+      "get": {
+        "summary": "/libros",
+        "deprecated": false,
+        "description": "",
+        "tags": [
+          "Biblioteca"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": [
+                  {
+                    "id": 1,
+                    "isbn": "978-3-16-148410-0",
+                    "titulo": "Cien Años de Soledad",
+                    "autor": "Gabriel García Márquez",
+                    "anioPublicacion": 1967,
+                    "disponible": true
+                  },
+                  {
+                    "id": 2,
+                    "isbn": "978-0-14-044913-6",
+                    "titulo": "Don Quijote de la Mancha",
+                    "autor": "Miguel de Cervantes",
+                    "anioPublicacion": 1605,
+                    "disponible": true
+                  },
+                  {
+                    "id": 3,
+                    "isbn": "978-0-7432-7356-5",
+                    "titulo": "1984",
+                    "autor": "George Orwell",
+                    "anioPublicacion": 1949,
+                    "disponible": false
+                  },
+                  {
+                    "id": 4,
+                    "isbn": "978-0-452-28423-4",
+                    "titulo": "El Principito",
+                    "autor": "Antoine de Saint-Exupéry",
+                    "anioPublicacion": 1943,
+                    "disponible": true
+                  },
+                  {
+                    "id": 5,
+                    "isbn": "978-0-679-74558-7",
+                    "titulo": "La Sombra del Viento",
+                    "autor": "Carlos Ruiz Zafón",
+                    "anioPublicacion": 2001,
+                    "disponible": false
+                  }
+                ]
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/api/libros/3": {
+      "get": {
+        "summary": "/libros/{id}",
+        "deprecated": false,
+        "description": "",
+        "tags": [
+          "Biblioteca"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "isbn": {
+                      "type": "string"
+                    },
+                    "titulo": {
+                      "type": "string"
+                    },
+                    "autor": {
+                      "type": "string"
+                    },
+                    "anioPublicacion": {
+                      "type": "integer"
+                    },
+                    "disponible": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "isbn",
+                    "titulo",
+                    "autor",
+                    "anioPublicacion",
+                    "disponible"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/api/libros/buscar": {
+      "get": {
+        "summary": "/libros/buscar?",
+        "deprecated": false,
+        "description": "",
+        "tags": [
+          "Biblioteca"
+        ],
+        "parameters": [
+          {
+            "name": "autor",
+            "in": "query",
+            "description": "",
+            "required": false,
+            "example": "Miguel%20de%20Cervantes",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "anioPublicacion",
+            "in": "query",
+            "description": "",
+            "required": false,
+            "example": "1605",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": [
+                  {
+                    "id": 2,
+                    "isbn": "978-0-14-044913-6",
+                    "titulo": "Don Quijote de la Mancha",
+                    "autor": "Miguel de Cervantes",
+                    "anioPublicacion": 1605,
+                    "disponible": true
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/libroCrearResponseEntity": {
+      "post": {
+        "summary": "/librosResponseEntity",
+        "deprecated": false,
+        "description": "",
+        "tags": [
+          "Biblioteca"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "id": 6,
+                "isbn": "978-84397-2254-2",
+                "titulo": "Cien Años de Seriedad",
+                "autor": "Pako Amoroso",
+                "anioPublicacion": 2020,
+                "disponible": true
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "id": 6,
+                  "isbn": "978-84397-2254-2",
+                  "titulo": "Cien Años de Seriedad",
+                  "autor": "Pako Amoroso",
+                  "anioPublicacion": 2020,
+                  "disponible": true
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    }
+  },
+  "components": {
+    "schemas": {},
+    "responses": {},
+    "securitySchemes": {}
+  },
+  "servers": [],
+  "security": []
+}
